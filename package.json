@@ -1,0 +1,58 @@
+{
+  "name": "document-signing-chatbot",
+  "version": "1.0.0",
+  "description": "A comprehensive document signing solution with intelligent chatbot interface and DocuSeal integration",
+  "main": "src/server.js",
+  "scripts": {
+    "dev": "nodemon src/server.js",
+    "start": "node src/server.js",
+    "build": "echo \"No build step required for Node.js\"",
+    "health": "curl -f http://localhost:5000/health || exit 1",
+    "logs": "pm2 logs document-signing-chatbot",
+    "restart": "pm2 restart document-signing-chatbot",
+    "stop": "pm2 stop document-signing-chatbot",
+    "deploy": "pm2 start ecosystem.config.js --env production"
+  },
+  "keywords": [
+    "chatbot",
+    "document-signing",
+    "docuseal",
+    "e-signature",
+    "policy-management",
+    "conversational-ai",
+    "webhook",
+    "mongodb",
+    "express",
+    "nodejs"
+  ],
+  "author": "Your Name <your.email@domain.com>",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/document-signing-chatbot.git"
+  },
+  "bugs": {
+    "url": "https://github.com/yourusername/document-signing-chatbot/issues"
+  },
+  "homepage": "https://github.com/yourusername/document-signing-chatbot#readme",
+  "engines": {
+    "node": ">=14.0.0",
+    "npm": ">=6.0.0"
+  },
+  "dependencies": {
+    "@aws-sdk/client-s3": "^3.637.0",
+    "axios": "^1.6.8",
+    "cors": "^2.8.5",
+    "dotenv": "^17.2.3",
+    "express": "^5.2.1",
+    "mongoose": "^9.1.2",
+    "nodemailer": "^6.9.12"
+  },
+  "devDependencies": {
+    "fast-check": "^4.5.3",
+    "jest": "^30.2.0",
+    "jsdom": "^27.4.0",
+    "nodemon": "^3.1.11",
+    "supertest": "^7.2.2"
+  }
+}

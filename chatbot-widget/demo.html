@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chatbot Widget Demo - Professional Demo</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .header {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            color: white;
+            padding: 60px 20px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 42px;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .header p {
+            font-size: 20px;
+            opacity: 0.95;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: -40px auto 40px auto;
+            padding: 0 20px;
+        }
+
+        .section {
+            background: white;
+            border-radius: 16px;
+            padding: 40px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .section h2 {
+            color: #667eea;
+            margin-bottom: 20px;
+            font-size: 28px;
+            font-weight: 600;
+        }
+
+        .code-block {
+            background: #1e1e1e;
+            border-radius: 12px;
+            padding: 24px;
+            overflow-x: auto;
+            margin: 20px 0;
+            font-family: 'Monaco', 'Consolas', 'Courier New', monospace;
+            font-size: 14px;
+            color: #d4d4d4;
+            line-height: 1.6;
+        }
+
+        .code-block code {
+            color: #9cdcfe;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 24px;
+        }
+
+        .btn {
+            padding: 14px 28px;
+            border: none;
+            border-radius: 10px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .btn-secondary {
+            background: #6c757d;
+            box-shadow: 0 4px 15px rgba(108, 117, 125, 0.3);
+        }
+
+        .btn-secondary:hover {
+            box-shadow: 0 6px 20px rgba(108, 117, 125, 0.4);
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+            margin-top: 24px;
+        }
+
+        .feature-card {
+            padding: 28px;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            border-radius: 12px;
+            border-left: 4px solid #667eea;
+            transition: transform 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-4px);
+        }
+
+        .feature-card h3 {
+            color: #667eea;
+            margin-bottom: 12px;
+            font-size: 20px;
+        }
+
+        .feature-card p {
+            color: #666;
+            font-size: 15px;
+            line-height: 1.6;
+        }
+
+        .config-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            background: white;
+        }
+
+        .config-table th,
+        .config-table td {
+            padding: 14px;
+            text-align: left;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .config-table th {
+            background: #f8f9fa;
+            font-weight: 600;
+            color: #667eea;
+            font-size: 14px;
+        }
+
+        .config-table td {
+            font-size: 14px;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 11px;
+            font-weight: 600;
+            background: #e8f5e9;
+            color: #2e7d32;
+            margin-left: 8px;
+        }
+
+        .badge.required {
+            background: #fff3e0;
+            color: #e65100;
+        }
+
+        .highlight-box {
+            background: linear-gradient(135deg, #eef2ff 0%, #e0e7ff 100%);
+            border-left: 4px solid #667eea;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+
+        .highlight-box strong {
+            color: #667eea;
+            display: block;
+            margin-bottom: 8px;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🤖 Chatbot Widget Demo</h1>
+        <p>Professional document signing chatbot - Ready for your client demo</p>
+    </div>
+
+    <div class="container">
+        <div class="section">
+            <h2>🚀 Quick Start</h2>
+            <p>Add the chatbot widget to your website with just two lines of code:</p>
+            
+            <div class="code-block">
+<code>&lt;!-- Configure the chatbot --&gt;
+&lt;script&gt;
+  window.ChatbotConfig = {
+    apiUrl: 'http://localhost:5000/api/chatbot'
+  };
+&lt;/script&gt;
+
+&lt;!-- Load the widget --&gt;
+&lt;script src="http://localhost:5000/widget/widget.js"&gt;&lt;/script&gt;</code>
+            </div>
+
+            <div class="button-group">
+                <button class="btn" onclick="ChatbotWidget.open()">Open Chatbot</button>
+                <button class="btn btn-secondary" onclick="ChatbotWidget.close()">Close Chatbot</button>
+                <button class="btn btn-secondary" onclick="ChatbotWidget.toggle()">Toggle Chatbot</button>
+            </div>
+
+            <div class="highlight-box">
+                <strong>💡 Try it now!</strong>
+                Click "Open Chatbot" above to see the conversational multi-step flow in action.
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>⚙️ Configuration Options</h2>
+            <p>Customize the widget to match your brand:</p>
+
+            <table class="config-table">
+                <thead>
+                    <tr>
+                        <th>Option</th>
+                        <th>Type</th>
+                        <th>Default</th>
+                        <th>Description</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>apiUrl</code> <span class="badge required">Required</span></td>
+                        <td>string</td>
+                        <td>-</td>
+                        <td>Your backend API URL</td>
+                    </tr>
+                    <tr>
+                        <td><code>position</code></td>
+                        <td>string</td>
+                        <td>'bottom-right'</td>
+                        <td>Widget position: 'bottom-right' or 'bottom-left'</td>
+                    </tr>
+                    <tr>
+                        <td><code>primaryColor</code></td>
+                        <td>string</td>
+                        <td>'#667eea'</td>
+                        <td>Primary theme color (hex code)</td>
+                    </tr>
+                    <tr>
+                        <td><code>title</code></td>
+                        <td>string</td>
+                        <td>'Policy Assistant'</td>
+                        <td>Chatbot title</td>
+                    </tr>
+                    <tr>
+                        <td><code>subtitle</code></td>
+                        <td>string</td>
+                        <td>'How can I help you today?'</td>
+                        <td>Chatbot subtitle</td>
+                    </tr>
+                    <tr>
+                        <td><code>autoOpen</code></td>
+                        <td>boolean</td>
+                        <td>false</td>
+                        <td>Auto-open chat on page load</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="section">
+            <h2>✨ Features</h2>
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <h3>🚀 Easy Integration</h3>
+                    <p>Just add two lines of code to your website. No dependencies required.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>💬 Conversational Flow</h3>
+                    <p>Multi-step conversational interface that guides users naturally through the process.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>📱 Fully Responsive</h3>
+                    <p>Works perfectly on desktop, tablet, and mobile devices with adaptive UI.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>🎨 Fully Customizable</h3>
+                    <p>Match your brand colors, position, and messaging with simple configuration.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>⚡ Real-time Status</h3>
+                    <p>Live status updates showing document signing progress and completion.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>🔒 Secure & Reliable</h3>
+                    <p>All communications use HTTPS. Secure API integration with error handling.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>🎮 Widget API</h2>
+            <p>Control the widget programmatically:</p>
+
+            <div class="code-block">
+<code>// Open the chatbot
+ChatbotWidget.open();
+
+// Close the chatbot
+ChatbotWidget.close();
+
+// Toggle open/closed state
+ChatbotWidget.toggle();
+
+// Add a custom message
+ChatbotWidget.addMessage('Hello from your website!', 'bot');
+
+// Get current configuration
+const config = ChatbotWidget.getConfig();</code>
+            </div>
+        </div>
+    </div>
+
+    <!-- Chatbot Widget Configuration -->
+    <script>
+        window.ChatbotConfig = {
+            apiUrl: window.location.origin + '/api/chatbot',
+            position: 'bottom-right',
+            primaryColor: '#667eea',
+            title: 'Policy Assistant',
+            subtitle: 'How can I help you today?',
+            autoOpen: false
+        };
+    </script>
+
+    <!-- Load the widget -->
+    <script src="/widget/widget.js"></script>
+</body>
+</html>
