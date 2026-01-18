@@ -343,6 +343,10 @@ const recordWebhookFailure = async (docusealId, eventType, payload, error, signa
     // Try to find client and record failure
     try {
       const client = await Client.findOne({ docusealId });
+
+      console.log("Found client for docusealId:", docusealId)
+      console.log("Client Data Found:" , client);
+      
       if (client) {
         const webhookRecord = {
           eventType: eventType || 'unknown',
@@ -486,7 +490,7 @@ This ticket was automatically generated from a completed document signing proces
         priority: 'Medium',
         contact_email: client.email,
         contact_name: client.name,
-        ticket_type: 'Unspecified', // Using a fixed valid ticket type
+        ticket_type: 'POLICY CREATION', // Using a fixed valid ticket type
         status: 'Open',
         owner: 'Administrator',
         custom_fields: [
@@ -643,6 +647,8 @@ const processWebhookEventType = async (client, eventType, payload) => {
 
           // Create helpdesk ticket for completed document
           try {
+            console.log("DATA WHICH IS BEING PASSED TO CREATE HELP DESK:",client);
+            
             const ticket = await createHelpdeskTicket(client);
             processingResult.helpdeskTicket = {
               id: ticket.data.name,

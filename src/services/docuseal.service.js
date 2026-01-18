@@ -80,8 +80,8 @@ exports.createEnvelope = async ({ name, email, phone, option, clientId }) => {
         // Contact Information
         "Contact Email": email,
         "Contact Phone": phone,
-        "signed url": signedUrl,
-        "signed Doc url s3": signedDocUrl,
+        // "signed url": signedUrl,
+        // "signed Doc url s3": signedDocUrl,
         // System Fields
         "Submission ID": clientId,
         "Reference Number": `REF-${Date.now()}`,
